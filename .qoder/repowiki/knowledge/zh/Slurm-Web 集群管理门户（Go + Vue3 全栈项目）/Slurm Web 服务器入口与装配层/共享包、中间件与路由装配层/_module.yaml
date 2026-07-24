@@ -1,0 +1,10 @@
+schema_version: 1
+module_path: server/shared_packages
+title: 共享包、中间件与路由装配层
+scope:
+    - server/internal/pkg/
+    - server/internal/middleware/
+    - server/internal/router/
+source_files: []
+depends_on: []
+related_to: []

@@ -1,0 +1,10 @@
+schema_version: 1
+module_path: server
+title: Slurm Web 服务器入口与装配层
+scope:
+    - server/
+source_files: []
+depends_on: []
+related_to:
+    - path: scripts
+    - path: web

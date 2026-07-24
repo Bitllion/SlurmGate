@@ -1,0 +1,118 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: zh-CN
+branch: Q0DeR-MaG1C-BrAnCh-Fo2-NoN-GiT-Or-No-C0MmIt
+nodes_managed: true
+exported_at: "2026-07-24T08:55:59Z"
+modules:
+    "":
+        dir_name: Slurm-Web 集群管理门户（Go + Vue3 全栈项目）
+        title: Slurm-Web 集群管理门户（Go + Vue3 全栈项目）
+        scope:
+            - .gitignore
+            - slurm-web项目需求书.md
+        source_files: []
+        children:
+            - scripts
+            - server
+            - web
+        depends_on: []
+        related_to: []
+    scripts:
+        dir_name: Slurm-Web 项目启动与生命周期管理脚本
+        title: Slurm-Web 项目启动与生命周期管理脚本
+        scope:
+            - scripts/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: server
+            - path: web
+    server:
+        dir_name: Slurm Web 服务器入口与装配层
+        title: Slurm Web 服务器入口与装配层
+        scope:
+            - server/
+        source_files: []
+        children:
+            - server/core_infra
+            - server/shared_packages
+        depends_on: []
+        related_to:
+            - path: scripts
+            - path: web
+    server/core_infra:
+        dir_name: 配置、数据模型与数据库初始化
+        title: 配置、数据模型与数据库初始化
+        scope:
+            - server/internal/config/
+            - server/internal/model/
+            - server/internal/repository/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    server/shared_packages:
+        dir_name: 共享包、中间件与路由装配层
+        title: 共享包、中间件与路由装配层
+        scope:
+            - server/internal/pkg/
+            - server/internal/middleware/
+            - server/internal/router/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    web:
+        dir_name: Slurm-Web 前端应用（Vue 3 + Vite）
+        title: Slurm-Web 前端应用（Vue 3 + Vite）
+        scope:
+            - web/
+        source_files: []
+        children:
+            - web/admin_area
+            - web/app_shell
+            - web/auth_views
+        depends_on: []
+        related_to:
+            - path: scripts
+            - path: server
+    web/admin_area:
+        dir_name: 管理员后台视图与 API 封装
+        title: 管理员后台视图与 API 封装
+        scope:
+            - web/src/views/admin/
+            - web/src/api/admin.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: web/auth_views
+    web/app_shell:
+        dir_name: Vue 应用外壳与路由布局
+        title: Vue 应用外壳与路由布局
+        scope:
+            - web/src/App.vue
+            - web/src/main.ts
+            - web/src/layouts/
+            - web/src/router/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: web/auth_views
+    web/auth_views:
+        dir_name: 用户认证与注册视图
+        title: 用户认证与注册视图
+        scope:
+            - web/src/views/Login.vue
+            - web/src/views/Register.vue
+            - web/src/store/auth.ts
+            - web/src/api/auth.ts
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: web/admin_area
+            - path: web/app_shell

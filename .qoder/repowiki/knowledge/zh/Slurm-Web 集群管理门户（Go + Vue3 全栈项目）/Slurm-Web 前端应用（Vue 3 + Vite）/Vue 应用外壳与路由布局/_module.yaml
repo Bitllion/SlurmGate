@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: web/app_shell
+title: Vue 应用外壳与路由布局
+scope:
+    - web/src/App.vue
+    - web/src/main.ts
+    - web/src/layouts/
+    - web/src/router/
+source_files: []
+depends_on: []
+related_to:
+    - path: web/auth_views

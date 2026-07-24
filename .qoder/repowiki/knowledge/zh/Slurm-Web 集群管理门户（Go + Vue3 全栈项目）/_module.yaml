@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: ""
+title: Slurm-Web 集群管理门户（Go + Vue3 全栈项目）
+scope:
+    - .gitignore
+    - slurm-web项目需求书.md
+source_files: []
+depends_on: []
+related_to: []

@@ -1,0 +1,47 @@
+# ── Dependencies ──
+node_modules/
+vendor/
+
+# ── Build output ──
+server/server
+web/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Runtime / PID files ──
+.pids/
+
+# ── Config (sensitive) ──
+server/config/config.yaml
+
+# ── Logs ──
+*.log
+logs/
+
+# ── Environment ──
+.env
+.env.local
+.env.*.local
+
+# ── Test artifacts ──
+coverage/
+*.test
+*.out
+
+# ── Package locks (keep go.sum) ──
+pnpm-lock.yaml
+
+# ── Temp / Cache ──
+.tmp/
+*.tmp

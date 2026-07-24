@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: web/auth_views
+title: 用户认证与注册视图
+scope:
+    - web/src/views/Login.vue
+    - web/src/views/Register.vue
+    - web/src/store/auth.ts
+    - web/src/api/auth.ts
+source_files: []
+depends_on: []
+related_to:
+    - path: web/admin_area
+    - path: web/app_shell
