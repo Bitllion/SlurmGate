@@ -20,10 +20,6 @@
           <el-icon><List /></el-icon>
           <span>作业管理</span>
         </el-menu-item>
-        <el-menu-item index="/files">
-          <el-icon><FolderOpened /></el-icon>
-          <span>文件管理</span>
-        </el-menu-item>
         <el-menu-item index="/terminal">
           <el-icon><Monitor /></el-icon>
           <span>网页终端</span>

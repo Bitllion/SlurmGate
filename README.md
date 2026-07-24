@@ -12,6 +12,7 @@
 |------|------|
 | 后端框架 | Go + Gin |
 | ORM | GORM |
+| SSH/SFTP | crypto/ssh + pkg/sftp |
 | 认证 | JWT（双令牌，访问+刷新） |
 | 前端框架 | Vue 3 + Vite + TypeScript |
 | UI 组件库 | Element Plus |
@@ -30,21 +31,22 @@ slurm-web/
 │   │   ├── config/              # YAML 配置加载
 │   │   ├── model/               # GORM 数据模型
 │   │   ├── repository/          # 数据库初始化与 AutoMigrate
-│   │   ├── handler/             # HTTP + WebSocket 处理器
+│   │   ├── handler/             # HTTP + WebSocket 处理器（含终端/SFTP）
 │   │   ├── middleware/          # JWT 鉴权 / 审计 / 限流
 │   │   ├── router/              # Gin 路由装配
 │   │   └── pkg/
 │   │       ├── collector/       # 资源指标定时采集
 │   │       ├── jwt/             # JWT 签发/校验
 │   │       ├── response/        # 统一响应封装
-│   │       └── slurm/           # Slurm CLI 封装
+│   │       ├── slurm/           # Slurm CLI 封装
+│   │       └── sftp/            # SFTP 客户端封装
 │   ├── config/                  # 配置文件目录
 │   ├── go.mod
 │   └── go.sum
 ├── web/                         # Vue 3 前端
 │   ├── src/
-│   │   ├── views/               # 页面组件（7 个业务页面）
-│   │   ├── components/          # 公共组件（CodeEditor 等）
+│   │   ├── views/               # 页面组件（终端、作业、看板等）
+│   │   ├── components/          # 组件（TerminalFilePanel 文件面板等）
 │   │   ├── stores/              # Pinia 状态管理
 │   │   ├── api/                 # axios API 封装
 │   │   ├── router/              # Vue Router 路由
@@ -103,8 +105,12 @@ bash scripts/run.sh
 - **集群看板** — CPU/内存/GPU 利用率、节点状态、分区列表、24h 趋势图、异常告警
 - **作业管理** — 提交（表单+高级模式）、列表/详情、取消、批量操作、输出查看
 - **作业模板** — 创建/编辑/删除常用作业配置模板
-- **文件管理** — 双栏文件浏览器、上传/下载、拖拽、在线编辑（CodeMirror 语法高亮）
 - **网页终端** — xterm.js + WebSocket，支持每用户独立 SSH 配置持久化
+- **终端文件管理** — 集成在终端页面的 SFTP 文件面板（Xftp 风格），与终端目录实时同步
+  - 面包屑导航、双栏文件列表、拖拽上传
+  - 文件上传/下载/删除（含递归）/重命名/新建目录
+  - 右键上下文菜单，暗色主题与终端统一
+  - 自动跟随终端 `cd` 命令切换目录
 - **后台管理** — 用户审核/启禁、节点 Drain/Resume、审计日志
 
 ## API 概览
@@ -141,6 +147,14 @@ bash scripts/run.sh
 | | GET | /files/read | 登录 |
 | | PUT | /files/write | 登录 |
 | 终端 | WS | /terminal/ws | 登录 |
+| 终端文件 | GET | /terminal-files/list | 登录 |
+| | GET | /terminal-files/read | 登录 |
+| | PUT | /terminal-files/write | 登录 |
+| | POST | /terminal-files/upload | 登录 |
+| | GET | /terminal-files/download | 登录 |
+| | DELETE | /terminal-files/delete | 登录 |
+| | PUT | /terminal-files/rename | 登录 |
+| | POST | /terminal-files/mkdir | 登录 |
 | 管理 | GET | /admin/users | admin |
 | | PUT | /admin/users/:id | admin |
 | | PUT | /admin/users/:id/status | admin |
@@ -189,7 +203,7 @@ jwt:
 - 连续 5 次登录失败锁定 15 分钟
 - RBAC 权限控制（admin / user）
 - 审计日志记录关键操作
-- 文件操作限制在用户家目录范围内
+- SFTP 文件操作通过用户 SSH 凭据连接远程服务器
 - WebSocket 支持 URL Query Token 认证
 
 ## 浏览器兼容性

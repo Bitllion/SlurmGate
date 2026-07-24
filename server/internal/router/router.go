@@ -95,6 +95,15 @@ func Setup(cfg *config.Config) *gin.Engine {
 			// Terminal config
 			protected.GET("/user/terminal-config", handler.GetTerminalConfig)
 			protected.PUT("/user/terminal-config", handler.SaveTerminalConfig)
+			// Terminal file operations (SFTP to remote host)
+			protected.GET("/terminal-files/list", handler.TermFileList)
+			protected.GET("/terminal-files/read", handler.TermFileRead)
+			protected.PUT("/terminal-files/write", handler.TermFileWrite)
+			protected.POST("/terminal-files/upload", handler.TermFileUpload)
+			protected.GET("/terminal-files/download", handler.TermFileDownload)
+			protected.DELETE("/terminal-files/delete", handler.TermFileDelete)
+			protected.PUT("/terminal-files/rename", handler.TermFileRename)
+			protected.POST("/terminal-files/mkdir", handler.TermFileMkdir)
 
 			// Admin routes
 			admin := protected.Group("/admin")

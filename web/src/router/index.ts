@@ -31,11 +31,6 @@ const router = createRouter({
           component: () => import('@/views/Jobs.vue'),
         },
         {
-          path: 'files',
-          name: 'Files',
-          component: () => import('@/views/Files.vue'),
-        },
-        {
           path: 'terminal',
           name: 'Terminal',
           component: () => import('@/views/Terminal.vue'),
